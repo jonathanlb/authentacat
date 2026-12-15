@@ -14,8 +14,8 @@ test('rsvpReportCollector queries', done => {
       return ERR_400;
     }
 
-    const dtrsvp = {} as any;
-    const rsvp = {} as any;
+    const dtrsvp = {} as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+    const rsvp = {} as any; // eslint-disable-line @typescript-eslint/no-explicit-any
     rsvp[UID] = -1;
     dtrsvp[DID] = rsvp
     return jsonResult(dtrsvp);

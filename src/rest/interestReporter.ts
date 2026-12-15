@@ -53,7 +53,7 @@ export class InterestReporter extends RestClient {
         debug('rsvps count', obj);
         Object.entries(obj).forEach(kv => {
           const id = Number(kv[0]);
-          const tally = kv[1] as any;
+          const tally = kv[1] as any; // eslint-disable-line @typescript-eslint/no-explicit-any
           const rsvpCount = { yes: tally['1'], no: tally['-1'], maybe: tally['0']};
           debug('rsvp count', id, rsvpCount);
           

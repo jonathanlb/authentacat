@@ -103,7 +103,7 @@ test('event card hides interest report', async () => {
   await fireEvent.click(button);
   try {
     screen.getByTestId('CloseIcon');
-  } catch (e) {
+  } catch (_e) { // eslint-disable-line @typescript-eslint/no-unused-vars
     return;
   }
   throw new Error('expected failure to find the details-report closure');

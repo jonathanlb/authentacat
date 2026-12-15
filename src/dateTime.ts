@@ -18,7 +18,6 @@ export function formatDate(yyyymmdd: string): string {
   if (ymdArray.length !== 4) {
     throw new Error(`Cannot parse date '${yyyymmdd}'`);
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, yyyy, mm, dd] = ymdArray;
   const year = parseInt(yyyy, 10);
   const day = parseInt(dd, 10);
@@ -36,7 +35,6 @@ export function formatTime(hhmm: string): string {
   if (hmAr.length !== 3) {
     throw new Error(`Cannot parse time from '${hhmm}'`);
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [_, hh, mm] = hmAr;
   const hour = parseInt(hh, 10);
   let hour4Str;

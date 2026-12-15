@@ -1,10 +1,9 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { BehaviorSubject } from 'rxjs';
 import { InterestResponse } from '../../aggregate';
 import { InterestReport } from '../InterestReport';
 
-let container: any;
+let container: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 beforeEach(() => {
   container = document.createElement('div');

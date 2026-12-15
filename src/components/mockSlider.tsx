@@ -4,7 +4,7 @@
 // import this file in test _before_ importing the modules that use mui Slider which need mocks.
 export {} // fool compiler into thinking this isn't a global script.
 
-jest.mock('@mui/material/Slider', () => (props: any) => {
+jest.mock('@mui/material/Slider', () => (props: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
   const { id, name, min, max, onChange } = props;
   return (
     <input

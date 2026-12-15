@@ -26,9 +26,9 @@ export type SectionResponse = {
 };
 
 export function groupBy<T>(xs: Array<T>, key: string): Map<string, Array<T>> {
-  const key2groups = new Map<string,Array<any>>();
+  const key2groups = new Map<string,Array<any>>(); // eslint-disable-line @typescript-eslint/no-explicit-any
   xs.forEach(x => {
-    const k = (x as any)[key];
+    const k = (x as any)[key]; // eslint-disable-line @typescript-eslint/no-explicit-any
     if (key2groups.has(k)) {
       key2groups.get(k)?.push(x);
     } else {

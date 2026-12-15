@@ -29,7 +29,7 @@ export type ServerInterface = {
   listAllEvents: Observable<boolean>;
 
   logout: () => void;
-  start: (stopOnError: (err: any) => void) => Promise<() => void>; // return a cleanup function
+  start: (stopOnError: (err: Error) => void) => Promise<() => void>; // return a cleanup function // eslint-disable-line @typescript-eslint/no-explicit-any
   passwordless?: boolean; // for demo config only
 };
 
@@ -144,7 +144,7 @@ export class ServerImpl extends RestClient {
 
   async getVenue(venueId: number): Promise<VenueCardProps> {
     if (!this.venues.has(venueId)) {
-      const p = new Promise<VenueCardProps>(async (resolve, reject) => {
+      const p = new Promise<VenueCardProps>(async (resolve, _reject) => { // eslint-disable-line no-async-promise-executor
         const url = `${this.serverName}/venue/get/${venueId}`;
         debug('getVenue', url);
         const jsonResp = await this.fetchJson(url);
@@ -181,7 +181,7 @@ export class ServerImpl extends RestClient {
     this.userDirectory.accessToken = this.accessToken;
   }
 
-  async start(stopOnError: (err: any) => void): Promise<() => void> {
+  async start(stopOnError: (err: Error) => void): Promise<() => void> {
     this.stopped = false;
     const session = await fetchAuthSession();
     const accessToken = session.tokens?.idToken?.toString() || 'null';
@@ -197,7 +197,7 @@ export class ServerImpl extends RestClient {
             ids.map((id: number) => this.eventId2CardProp(id))); // XXX catch error
           this.eventCards.next(result);
           debug(`pushed ${result.length} event cards`);
-        } catch (err: any) {
+        } catch (err: Error | any) { // eslint-disable-line @typescript-eslint/no-explicit-any
           errors('cannot fetch events', err);
           errors(err.message);
           listAllSub.unsubscribe();

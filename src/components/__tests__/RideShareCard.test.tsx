@@ -1,4 +1,3 @@
-import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { RideShareCard } from '../RideShareCard';
 import { RideShare } from '../../rideShare';
@@ -20,7 +19,7 @@ test('empty ride share card renders without driver list', () => {
   let thrown = false;
   try {
     screen.getByText(new RegExp(`.*Drivers.*`));
-  } catch (e) {
+  } catch (_e) { // eslint-disable-line @typescript-eslint/no-unused-vars
     thrown = true;
   }
   expect(thrown).toBe(true);

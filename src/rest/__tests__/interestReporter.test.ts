@@ -3,8 +3,8 @@ import { InterestReporter } from '../interestReporter';
 import { ERR_400, jsonResult } from '../restClient.testutil';
 
 function buildQueryResult() {
-  const result = {} as any;
-  let dt = {} as any;
+  const result = {} as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  let dt = {} as any; // eslint-disable-line @typescript-eslint/no-explicit-any
   dt['-1'] = 4; dt['0'] = 5; dt['1'] = 6;
   result['12'] = dt;
   dt = {};

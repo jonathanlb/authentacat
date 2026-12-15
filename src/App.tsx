@@ -41,7 +41,9 @@ function App(props: AppProps) {
 
   function createContent(userName: string, signOut?: (data?: AuthEventData | undefined) => void) {
     const signOutWrapper = async (data?: AuthEventData | undefined) => {
-      signOut && signOut(data);
+      if (signOut) {
+        signOut(data);
+      }
       props.config.logout();
     }
 

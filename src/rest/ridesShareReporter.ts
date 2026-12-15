@@ -34,7 +34,7 @@ export class RideShareReporter extends RestClient {
         this.fetchJson(url)
             .then(rss => {
                 debug('gotRideShares', rss);
-                rss.forEach((r: any) => r.provideRide = r.provideSeats > 0);
+                rss.forEach((r: any) => r.provideRide = r.provideSeats > 0); // eslint-disable-line @typescript-eslint/no-explicit-any
                 rs?.next(rss);
             });
         return rs;
@@ -58,8 +58,8 @@ export class RideShareReporter extends RestClient {
             this.fetchJson(url)
             .then(rss => {
                 debug('setRideShares result', rss);
-                rss.forEach((r: any) => r.provideRide = r.provideSeats > 0);
-                let rs = this.rideShares.get(eventId);
+                rss.forEach((r: any) => r.provideRide = r.provideSeats > 0); // eslint-disable-line @typescript-eslint/no-explicit-any
+                const rs = this.rideShares.get(eventId);
                 if (rs === undefined) {
                     this.rideShares.set(eventId, new BehaviorSubject(rss));
                 } else {

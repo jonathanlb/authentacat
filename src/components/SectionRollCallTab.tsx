@@ -47,7 +47,7 @@ export function SectionRollCallTab(props: SectionRollCallTabProps) {
         </Tabs>
       </Card>
       <TabPanel value={activeTab} index={0} key="_all_sections_">
-        { Array.from(section2rsvps.entries()).map((kv, i) => (
+        { Array.from(section2rsvps.entries()).map((kv, _i) => (
             <Card style={{margin:'2%', padding:'2%'}} key={kv[0]}>
               <Typography variant="h4">
                 {kv[0]}

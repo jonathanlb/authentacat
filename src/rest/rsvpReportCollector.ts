@@ -35,7 +35,7 @@ export class RsvpReportCollector extends RestClient {
           const arr = [] as Array<InterestResponse>;
           for (const [dt, userRsvps] of Object.entries(rsvps)) {
             const dtId = Number(dt);
-            for (const [uid, rsvp] of Object.entries(userRsvps as any)) {
+            for (const [uid, rsvp] of Object.entries(userRsvps as any)) { // eslint-disable-line @typescript-eslint/no-explicit-any
               const userInfo = await this.userDirectory.getUserInfo(Number(uid));
               arr.push({
                 dt: dtId,

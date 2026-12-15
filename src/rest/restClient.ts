@@ -21,11 +21,11 @@ export class RestClient {
    *   "Too many requests, please try again later."
    * but fetch seems to frequently lose, burying the CORS error.
    */
-  async fetch(url: string): Promise<any> {
+  async fetch(url: string): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
     return fetch(url, this.fetchOpts())
   }
 
-  async fetchJson(url: string): Promise<any> {
+  async fetchJson(url: string): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
     return this.fetch(url)
       .then(resp => {
         if (resp.status !== 200) {
@@ -35,7 +35,7 @@ export class RestClient {
       });
   }
 
-  fetchOpts(): any {
+  fetchOpts(): any { // eslint-disable-line @typescript-eslint/no-explicit-any
     return {
       headers: {
         authorization: this.accessToken,
@@ -43,7 +43,7 @@ export class RestClient {
     };
   }
 
-  async post(url: string, body: any): Promise<string> {
+  async post(url: string, body: any): Promise<string> { // eslint-disable-line @typescript-eslint/no-explicit-any
     const opts = this.fetchOpts();
     opts.method = 'POST';
     opts.headers['Content-Type'] = 'application/json';

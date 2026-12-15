@@ -74,9 +74,9 @@ SEQUENCE:0
 DTSTAMP:20240221T202812Z
 DTSTART;TZID=America/Chicago:20240325T183000
 DTEND;TZID=America/Chicago:20240325T193000
-SUMMARY:Lexington Landing Spring \'24
-LOCATION:Lexington Landing\\n900 Old Lexington Ave S\, Saint Paul
-DESCRIPTION:OK\, this is a Spring performance for real\, at least if you subscribe to [astronomical calendars](https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons).  Samantha has invited us to perform for the residents at Lexington Landing\, a new venue for us.
+SUMMARY:Lexington Landing Spring '24
+LOCATION:Lexington Landing\\n900 Old Lexington Ave S, Saint Paul
+DESCRIPTION:OK, this is a Spring performance for real, at least if you subscribe to [astronomical calendars](https://www.ncei.noaa.gov/news/meteorological-versus-astronomical-seasons).  Samantha has invited us to perform for the residents at Lexington Landing, a new venue for us.
 ORGANIZER;CN="Minnesota Mandolin Orchestra":mailto:jonathanb@minnesotamandolinorchestra.org
 URL;VALUE=URI:https://rsvp.mmo.mando.land
 END:VEVENT

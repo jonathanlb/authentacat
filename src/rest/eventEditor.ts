@@ -32,7 +32,7 @@ export class EventEditor extends RestClient {
               + '\n\nCannot save event description:\n\n'
               + e;
             window.alert(msg);
-            console.error(msg);
+            console.error(msg); // eslint-disable-line no-console
           });
       });
       this.outgoingEdits.set(eventId, editor);

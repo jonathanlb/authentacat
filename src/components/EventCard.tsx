@@ -62,7 +62,7 @@ export function mapDateTimesToResponses(
     const updates = new Map<number, Array<InterestResponse>>();
     irArr.forEach(ir => {
       const id = ir.dt;
-      let ar = updates.get(id);
+      const ar = updates.get(id);
       if (ar === undefined) {
         updates.set(id, [ir]);
       } else {
@@ -235,7 +235,7 @@ export function EventCard(props: EventCardProps) {
                     data-testid={`show-rsvp-details-${dt.id}`}
                     aria-label="show rsvp details"
                     sx={{ width: '10%' }}
-                    onClick={e => handleShowInterestReport(dt)}>
+                    onClick={_e => handleShowInterestReport(dt)}>
                     <ExpandMore />
                   </Button>
                 </Tooltip>

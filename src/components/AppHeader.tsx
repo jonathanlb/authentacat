@@ -28,7 +28,7 @@ export type AppHeaderProps = {
   listAllEvents: BehaviorSubject<boolean>;
   logoImageSrc: string;
   logoImageSrcAlt?: string;
-  signOut?: (data: any) => void;
+  signOut?: (data: any) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
   userName: string;
 }
 
@@ -65,7 +65,7 @@ export function AppHeader(props: AppHeaderProps) {
     setSettingsAnchor(null);
   };
 
-  function updateLatestEventFirst(e: any) {
+  function updateLatestEventFirst(e: React.ChangeEvent<HTMLInputElement>) {
     const newValue = e.target.checked;
     debug('updateLatestEventFirst', latestEventFirst, newValue);
     if (newValue !== latestEventFirst) {
@@ -75,7 +75,7 @@ export function AppHeader(props: AppHeaderProps) {
     }
   }
 
-  function updateListAllEvents(e: any) {
+  function updateListAllEvents(e: React.ChangeEvent<HTMLInputElement>) {
     const newValue = e.target.checked;
     debug('updateListAllEvents', listAllEvents, newValue);
     if (newValue !== listAllEvents) {

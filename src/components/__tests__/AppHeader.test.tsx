@@ -1,4 +1,3 @@
-import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { AppHeader } from '../AppHeader';
 import { BehaviorSubject, Subject } from 'rxjs';
@@ -12,7 +11,7 @@ test('app header renders', () => {
     listAllEvents: new BehaviorSubject(false),
     logoImageSrc: 'imgs/logo.png',
     logoImageSrcAlt: 'logo goes here',
-    signOut: (_data: any) => { },
+    signOut: (_data: any) => { }, // eslint-disable-line @typescript-eslint/no-explicit-any
     userName: 'Francisca Gonzaga',
   };
 
@@ -35,7 +34,7 @@ test('app header forwards along filter events', done => {
     latestEventFirst: new BehaviorSubject(true),
     listAllEvents: new BehaviorSubject(false),
     logoImageSrc: 'imgs/logo.png',
-    signOut: (_data: any) => { },
+    signOut: (_data: any) => { }, // eslint-disable-line @typescript-eslint/no-explicit-any
     userName: 'Francisca Gonzaga',
   };
 

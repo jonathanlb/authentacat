@@ -45,7 +45,7 @@ export async function downloadICal(dt: DateTimeInterestProps) {
     element.setAttribute('download', 'rsvp.ics');
     element.click();
   } catch (e) {
-    errf((e as any).message)
+    errf((e as Error).message)
   }
 }
 
@@ -96,7 +96,7 @@ export async function goToGoogleCalendar(dt: DateTimeInterestProps) {
 
     const element = document.createElement('a');
     // https://github.com/InteractionDesignFoundation/add-event-to-calendar-docs/blob/main/services/google.md
-    let calArgs = 'https://calendar.google.com/calendar/render' +
+    const calArgs = 'https://calendar.google.com/calendar/render' +
       '?action=TEMPLATE&' +
       `text=${extractEventTitle(eventText)}&` +
       `location=${extractEventLocation(eventText)}&` +
@@ -105,7 +105,7 @@ export async function goToGoogleCalendar(dt: DateTimeInterestProps) {
     debug('ical', calArgs);
     element.click();
   } catch (e) {
-    errf((e as any).message)
+    errf((e as Error).message)
   }
 }
 
@@ -132,7 +132,7 @@ export function DateTimeInterest(props: DateTimeInterestProps) {
     if (typeof e === 'number') {
       newValue = e;
     } else {
-      const me = e as any;
+      const me = e as any; // eslint-disable-line @typescript-eslint/no-explicit-any
       if (me.target != null) {
         newValue = Number(me.target.value); // react-testing converts to string....
       } else {
@@ -190,7 +190,7 @@ export function DateTimeInterest(props: DateTimeInterestProps) {
         {formattedDateTime}
       </Typography>
       <Tooltip title="no">
-        <ThumbDown onClick={e => handleSlider(-1)} />
+        <ThumbDown onClick={_e => handleSlider(-1)} />
       </Tooltip>
       <Box sx={{ width: "25%", marginLeft: "1%", marginRight: "1%" }}>
         <Slider
@@ -202,7 +202,7 @@ export function DateTimeInterest(props: DateTimeInterestProps) {
           onChange={handleSlider} />
       </Box>
       <Tooltip title="yes">
-        <ThumbUp onClick={e => handleSlider(1)} />
+        <ThumbUp onClick={_e => handleSlider(1)} />
       </Tooltip>
       <Box sx={{ width: "25%" }}>
         <InterestIndicator

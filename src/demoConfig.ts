@@ -377,12 +377,12 @@ export function newDemoConfig(config: DemoConfig): ServerInterface {
     passwordless: config.passwordless,
     logout: () => {
     },
-    start: (stopOnError: (err: any) => void) => {
+    start: (stopOnError: (err: Error) => void) => { 
       try {
         debug('start');
         eventCards.next(events);
       } catch (err) {
-        stopOnError(err);
+        stopOnError(err as Error);
       }
       return Promise.resolve(() => debug('stopping'));
     },

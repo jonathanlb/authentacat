@@ -4,7 +4,7 @@ import { EventCardProps } from '../components/EventCard';
 
 test('signs out on runtime error', async () => {
   let alerted = false;
-  global.alert = (msg: string) => {
+  global.alert = (_msg: string) => {
     alerted = true;
   }
 
@@ -12,7 +12,7 @@ test('signs out on runtime error', async () => {
     eventCards: new Subject<Array<EventCardProps>>(),
     listAllEvents: new Subject<boolean>(),
     logout: () => { },
-    start: (stopOnError: (err: any) => void) => {
+    start: (stopOnError: (err: Error) => void) => {
       stopOnError(new Error('simulating error'));
       return Promise.resolve(() => {});
     },

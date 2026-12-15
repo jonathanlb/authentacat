@@ -12,7 +12,7 @@ export function handleErrorSignOut(
   signOut: () => void)
 : Promise<() => void> {
 
-  function errorSignOut(signOut: () => void, err: any) {
+  function errorSignOut(signOut: () => void, err: Error) {
     errors('handleErrorSignOut', err.message, err);
     const errMsg = err.message || 'unknown';
     window.alert('error message: ' + errMsg +
@@ -22,7 +22,7 @@ export function handleErrorSignOut(
   }
 
   return config.start(
-    (err: any) => errorSignOut(signOut, err)
+    (err: Error) => errorSignOut(signOut, err)
     ).catch((err) => {
       return () => errors('cannot start server interface', err);
     });

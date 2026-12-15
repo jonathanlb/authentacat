@@ -42,7 +42,7 @@ export function RollCallTab(props: RollCallTabProps) {
             </AccordionSummary>
             <AccordionDetails>
               <Typography color="text.secondary">
-                { responses.map((rsvp, i) => rsvp.email).join(', ') }
+                { responses.map((rsvp, _i) => rsvp.email).join(', ') }
               </Typography>
             </AccordionDetails>
           </Accordion>
